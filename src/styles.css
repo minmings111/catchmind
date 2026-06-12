@@ -1,0 +1,519 @@
+:root {
+  color: #191f28;
+  background: #f7f8fa;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #e5e8eb;
+  background: #ffffff;
+  color: #191f28;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button.primary {
+  border-color: #3182f6;
+  background: #3182f6;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+button.secondary {
+  border-color: #e5e8eb;
+  background: #f2f4f6;
+  color: #333d4b;
+  font-weight: 700;
+}
+
+button.full {
+  width: 100%;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #e5e8eb;
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  background: #ffffff;
+  color: #191f28;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.entry-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: #f7f8fa;
+}
+
+.entry-panel {
+  width: min(460px, 100%);
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #e5e8eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(25, 31, 40, 0.08);
+}
+
+.entry-panel h1,
+.topbar h1 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #3182f6;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.join-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.status {
+  margin: 0;
+  color: #8b95a1;
+  font-weight: 700;
+}
+
+.status.ok {
+  color: #3182f6;
+}
+
+.invite-note,
+.share-line {
+  margin: 0;
+  color: #466055;
+  font-size: 0.9rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0;
+  color: #a12626;
+  font-weight: 700;
+}
+
+.banner {
+  padding: 0.75rem 1rem;
+  border: 1px solid #efb4b4;
+  border-radius: 8px;
+  background: #fff3f3;
+}
+
+.game-shell {
+  min-height: 100vh;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  background: #f7f8fa;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e8eb;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.round-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.round-meta span,
+.round-meta strong {
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  background: #f2f4f6;
+  border: 1px solid #e5e8eb;
+  color: #4e5968;
+}
+
+.round-meta .timer {
+  min-width: 70px;
+  text-align: center;
+  color: #3182f6;
+  background: #eef6ff;
+}
+
+.round-meta .timer.danger {
+  color: #f04452;
+  background: #fff1f2;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+  grid-template-areas:
+    "play side";
+  gap: 1rem;
+  align-items: start;
+}
+
+.play-area {
+  grid-area: play;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.prompt-strip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+
+.prompt-strip > div,
+.mini-panel,
+.ai-panel,
+.chat-panel {
+  border: 1px solid #e5e8eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(25, 31, 40, 0.04);
+}
+
+.prompt-strip > div {
+  padding: 0.75rem 1rem;
+}
+
+.prompt-strip span,
+.ai-head span {
+  display: block;
+  color: #8b95a1;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.prompt-strip strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.35rem;
+}
+
+.timebar {
+  height: 12px;
+  border-radius: 999px;
+  background: #e5e8eb;
+  overflow: hidden;
+}
+
+.timebar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3182f6, #00c2ff);
+  transition: width 240ms ease;
+}
+
+.canvas-wrap {
+  display: grid;
+  gap: 0.75rem;
+}
+
+canvas {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  display: block;
+  border: 1px solid #d1d6db;
+  border-radius: 8px;
+  background: #ffffff;
+  touch-action: none;
+  box-shadow: 0 8px 30px rgba(25, 31, 40, 0.06);
+}
+
+.toolbar {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  border: 1px solid #e5e8eb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.tool-row,
+.palette-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toolbar button.active {
+  background: #3182f6;
+  color: #ffffff;
+  border-color: #3182f6;
+}
+
+.toolbar input[type="color"] {
+  width: 42px;
+  height: 42px;
+  padding: 0.25rem;
+}
+
+.toolbar input[type="range"] {
+  width: min(220px, 100%);
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #d1d6db;
+}
+
+.swatch.selected {
+  box-shadow: 0 0 0 3px #3182f6;
+}
+
+.size-control {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  align-items: center;
+  color: #6b7684;
+}
+
+.side-panel {
+  grid-area: side;
+  display: grid;
+  grid-template-rows: auto minmax(280px, 1fr) auto auto auto;
+  gap: 0.75rem;
+  max-height: calc(100vh - 130px);
+  position: sticky;
+  top: 1rem;
+}
+
+.mini-panel,
+.ai-panel {
+  padding: 0.85rem;
+}
+
+.mini-panel h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.player-list,
+.score-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.player-list li,
+.score-list li {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-list em {
+  padding: 0.18rem 0.35rem;
+  border-radius: 6px;
+  background: #eef6ff;
+  color: #3182f6;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b9b1aa;
+}
+
+.dot.on {
+  background: #3182f6;
+}
+
+.ai-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-head strong {
+  font-size: 1.5rem;
+}
+
+.meter {
+  height: 12px;
+  margin: 0.65rem 0;
+  border-radius: 999px;
+  background: #e5eadf;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #3182f6, #00c2ff);
+}
+
+.ai-panel p {
+  margin: 0;
+  color: #6b7684;
+  font-size: 0.88rem;
+}
+
+.chat-panel {
+  min-height: 320px;
+  display: grid;
+  grid-template-rows: minmax(200px, 1fr) auto;
+  overflow: hidden;
+}
+
+.chat-log {
+  padding: 0.85rem;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.chat-log p {
+  margin: 0;
+}
+
+.chat-log .system {
+  color: #3182f6;
+  font-weight: 800;
+}
+
+.chat-panel form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid #e5e8eb;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(23, 32, 51, 0.46);
+  z-index: 10;
+}
+
+.result-modal {
+  width: min(440px, 100%);
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+}
+
+.result-modal h2,
+.result-modal p {
+  margin: 0;
+}
+
+.score-list.final {
+  gap: 0.6rem;
+}
+
+@media (max-width: 900px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "play"
+      "side";
+  }
+
+  .side-panel {
+    position: static;
+    max-height: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .chat-panel {
+    grid-column: 1 / -1;
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 620px) {
+  .game-shell {
+    padding: 0.65rem;
+  }
+
+  .topbar,
+  .prompt-strip,
+  .join-row,
+  .chat-panel form,
+  .side-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .round-meta {
+    justify-content: start;
+  }
+}
